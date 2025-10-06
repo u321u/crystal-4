@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Scout Goat — Find Work Fast. Hire Help Faster.</title>
+<style>
+:root{
+  --sg-black:#0B0B0C;--sg-white:#fff;--sg-gray-700:#444;--sg-gray-300:#ddd;
+  --sg-pink-soft:#F8E9EF;--sg-pink-glow:#F4D8E3
+}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--sg-black);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.container{max-width:1140px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--sg-gray-300)}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:36px;width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.1))}
+.brand strong{font-weight:800;letter-spacing:.2px}
+nav a{margin-left:16px;font-size:14px;opacity:.9}
+nav a.active{text-decoration:underline}
+.hero{padding:56px 0}
+h1{font-size:40px;margin:0 0 8px} h2{font-size:28px;margin:0 0 8px}
+.muted{color:var(--sg-gray-700)} .mt-6{margin-top:16px}
+.grid{display:grid;gap:16px} .grid-2{grid-template-columns:1fr}
+@media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 20px;font-weight:700;transition:all .15s ease}
+.btn-primary{background:var(--sg-black);color:#fff;border:1px solid var(--sg-black)}
+.btn-primary:hover{opacity:.92}
+.btn-outline{border:1px solid var(--sg-black);color:var(--sg-black);background:#fff}
+.btn-outline:hover{background:var(--sg-black);color:#fff}
+.card{border:1px solid var(--sg-gray-300);border-radius:16px;background:#fff;padding:16px}
+.section{padding:48px 0}
+.footer{border-top:1px solid var(--sg-gray-300);margin-top:40px;padding:24px 0;color:var(--sg-gray-700);font-size:14px}
+.chips{margin-top:16px}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid var(--sg-gray-300);background:#fff;font-size:12px;color:var(--sg-gray-700);position:relative;margin-right:6px;margin-bottom:6px}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sg-pink-soft);position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+.highlight{background:linear-gradient(180deg,transparent 60%,var(--sg-pink-soft) 60%)}
+.images{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.imgbox{border:1px solid var(--sg-gray-300);border-radius:12px;overflow:hidden}
+
+/* Sticky CTA */
+.sticky-mobile{position:fixed;left:0;right:0;bottom:10px;display:flex;gap:10px;justify-content:center;z-index:40}
+.sticky-mobile .wrap{display:flex;gap:10px;background:#fff;border:1px solid var(--sg-gray-300);border-radius:999px;padding:8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.sticky-mobile a{border-radius:999px;padding:10px 16px;font-weight:700}
+.sticky-mobile .call{background:var(--sg-black);color:#fff}
+.sticky-mobile .text{border:1px solid var(--sg-black);background:#fff;color:var(--sg-black)}
+@media(min-width:900px){
+  .sticky-mobile{display:none}
+  .sticky-desktop{position:fixed;right:24px;top:30vh;display:flex;flex-direction:column;gap:10px;z-index:40}
+  .sticky-desktop a{padding:10px 16px;border-radius:999px}
+  .sticky-desktop .call{background:var(--sg-black);color:#fff;border:1px solid var(--sg-black)}
+  .sticky-desktop .text{border:1px solid var(--sg-black);background:#fff;color:var(--sg-black)}
+}
+
+/* Email Gate Modal */
+#gate-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:1000}
+#gate-box{width:min(560px,92%);background:#fff;border-radius:16px;border:1px solid var(--sg-gray-300);padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#gate-box h3{margin:0 0 6px;font-size:22px} #gate-box p{margin:0 0 16px;color:var(--sg-gray-700)}
+#gate-form{display:grid;grid-template-columns:1fr auto;gap:8px}
+#gate-email{width:100%;padding:12px;border:1px solid var(--sg-gray-300);border-radius:12px;outline:none}
+#gate-email:focus{border-color:var(--sg-black);box-shadow:0 0 0 3px var(--sg-pink-glow)}
+#gate-submit{padding:12px 18px;border-radius:12px;border:1px solid var(--sg-black);background:var(--sg-black);color:#fff;font-weight:700}
+#gate-mini{font-size:12px;color:#666;margin-top:8px}
+body.gated{overflow:hidden}
+
+/* Ads */
+.ad-banner{border:1px solid var(--sg-gray-300);border-radius:16px;background:#fff;overflow:hidden}
+.ad-banner a{display:flex;align-items:center;justify-content:center;min-height:120px;padding:16px;font-weight:700}
+.ad-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.ad-grid{grid-template-columns:repeat(3,1fr)}}
+.ad-card{border:1px solid var(--sg-gray-300);border-radius:16px;background:#fff;padding:16px;display:flex;gap:12px;align-items:center}
+.ad-card img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid var(--sg-gray-300)}
+.ad-card .meta{display:flex;flex-direction:column;gap:2px}
+.ad-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--sg-gray-300);background:var(--sg-pink-soft);margin-bottom:6px}
+
+/* Section routing */
+.view{display:none} .view.active{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container bar">
+    <div class="brand">
+      <img src="logo.jpg" alt="Scout Goat logo" onerror="this.style.display='none'"/>
+      <strong>Scout Goat</strong>
+    </div>
+    <nav class="desktop-only" id="topnav">
+      <a href="#home" data-view="home" class="active">Home</a>
+      <a href="#hire" data-view="hire">Hire</a>
+      <a href="#work" data-view="work">Work</a>
+      <a href="#beauty" data-view="beauty">Beauty</a>
+      <a href="#areas" data-view="areas">Areas</a>
+      <a href="#pricing" data-view="pricing">Pricing</a>
+      <a href="#contact" data-view="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Sticky Call/Text -->
+<div class="sticky-mobile">
+  <div class="wrap">
+    <a class="call" href="tel:2512890478">Call Now</a>
+    <a class="text" href="sms:2512890478">Text Now</a>
+  </div>
+</div>
+<div class="sticky-desktop">
+  <a class="call" href="tel:2512890478">Call Now</a>
+  <a class="text" href="sms:2512890478">Text Now</a>
+</div>
+
+<!-- Email Gate -->
+<div id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div id="gate-box">
+    <h3 id="gate-title">Welcome to Scout Goat</h3>
+    <p>Enter your email to browse gigs, hire helpers, and see featured businesses.</p>
+    <form id="gate-form">
+      <input id="gate-email" type="email" name="email" placeholder="you@example.com" aria-label="Email" required />
+      <button id="gate-submit" type="submit">Continue</button>
+    </form>
+    <div id="gate-mini">We’ll keep your email private and only send essential updates.</div>
+  </div>
+</div>
+
+<!-- ================= VIEWS (7 “pages” inside one file) ================= -->
+
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="container grid grid-2">
+      <div>
+        <h1>Find Work Fast. <span class="highlight">Hire Help Faster.</span></h1>
+        <p class="muted">Side-hustlers get paid today. Families & businesses hire reliable help in hours, not weeks.</p>
+        <div class="mt-6">
+          <a class="btn btn-primary" href="#hire" data-view="hire">I want to Hire</a>
+          <a class="btn btn-outline" href="#work" data-view="work" style="margin-left:8px">I want to Work</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><span>Vetted pros</span></span>
+          <span class="chip"><span>Same-day options</span></span>
+          <span class="chip"><span>Choose your rate & skills</span></span>
+        </div>
+      </div>
+      <div class="images">
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="48" fill="#0B0B0C">Helpers at Work</text></svg></div>
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="48" fill="#0B0B0C">Clean & Tidy</text></svg></div>
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="48" fill="#0B0B0C">Lawn & Pet Care</text></svg></div>
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="48" fill="#0B0B0C">Events & Moving</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="ad-banner" style="margin-bottom:16px"></div>
+
+  <section class="section">
+    <div class="container grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card">Same-day options available</div>
+      <div class="card">Vetted business owners & helpers</div>
+      <div class="card">Transparent requests & rates</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Featured Sponsors</h2>
+      <div id="ad-grid" class="ad-grid mt-6"></div>
+    </div>
+  </section>
+</div>
+
+<!-- HIRE -->
+<div class="view" id="view-hire">
+  <section class="section">
+    <div class="container">
+      <h2>Hire Helpers</h2>
+      <p class="muted">Tell us what you need and we’ll match the right helpers fast.</p>
+      <form class="card mt-6" onsubmit="return SG.mailtoSubmit(event, 'Hire Request')">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <label><span>Your Name</span><input name="name" required></label>
+          <label><span>Phone</span><input name="phone" placeholder="251-289-0478"></label>
+          <label><span>Email</span><input name="email" type="email" placeholder="you@example.com"></label>
+          <label><span>Location (City/ZIP)</span><input name="location"></label>
+          <label><span>Date/Time</span><input name="date"></label>
+          <label><span>Budget</span><input name="budget" placeholder="$ / hr or flat"></label>
+        </div>
+        <div class="mt-6">
+          <label><span>What do you need done?</span><textarea name="message" rows="6"></textarea></label>
+        </div>
+        <div class="mt-6"><button class="btn btn-primary">Submit Hire Request</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><h2>Featured Sponsors</h2><div id="ad-grid-hire" class="ad-grid mt-6"></div></div>
+  </section>
+</div>
+
+<!-- WORK -->
+<div class="view" id="view-work">
+  <section class="section">
+    <div class="container">
+      <h2>Become a Helper</h2>
+      <p class="muted">Pick your rate & skills. Get matched to nearby gigs.</p>
+      <form class="card mt-6" onsubmit="return SG.mailtoSubmit(event, 'Helper Application')">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <label><span>Full Name</span><input name="name" required></label>
+          <label><span>Phone</span><input name="phone"></label>
+          <label><span>Email</span><input name="email" type="email"></label>
+          <label><span>Location (City/ZIP)</span><input name="location"></label>
+          <label><span>Transportation</span>
+            <select name="transport">
+              <option>Car</option><option>Van</option><option>Truck</option>
+              <option>Boat</option><option>Bus</option><option>None</option>
+            </select>
+          </label>
+          <label><span>Rate (hourly or flat)</span><input name="budget"></label>
+        </div>
+        <div class="mt-6"><label><span>Skills (comma-separated)</span><input name="skills" placeholder="Cleaning, Handyman, Lawn, Pet Care"></label></div>
+        <div class="mt-6"><label><span>Short Bio / Experience</span><textarea name="message" rows="6"></textarea></label></div>
+        <div class="mt-6"><button class="btn btn-primary">Submit Application</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><h2>Featured Sponsors</h2><div id="ad-grid-work" class="ad-grid mt-6"></div></div>
+  </section>
+</div>
+
+<!-- BEAUTY -->
+<div class="view" id="view-beauty">
+  <section class="hero">
+    <div class="container grid grid-2">
+      <div>
+        <h1>Empowering <span class="highlight">Beauty Professionals</span></h1>
+        <p class="muted">Hire or be hired — stylists, MUAs, nail techs, estheticians, barbers, salon owners, and beauty influencers.</p>
+        <div class="mt-6">
+          <a class="btn btn-primary" href="#hire" data-view="hire">Hire Beauty Pros</a>
+          <a class="btn btn-outline" href="#work" data-view="work" style="margin-left:8px">Join as a Beauty Pro</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><span>Same-day bookings</span></span>
+          <span class="chip"><span>Portfolio-friendly</span></span>
+          <span class="chip"><span>On-site & mobile</span></span>
+        </div>
+      </div>
+      <div class="images">
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-size="48" font-family="Arial" fill="#0B0B0C">Stylists & MUAs</text></svg></div>
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-size="48" font-family="Arial" fill="#0B0B0C">Nails & Lashes</text></svg></div>
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-size="48" font-family="Arial" fill="#0B0B0C">Esthetics & Spa</text></svg></div>
+        <div class="imgbox"><svg viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#fff"/><rect x="60" y="60" width="1080" height="680" fill="#fff" stroke="#0B0B0C" stroke-width="6"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-size="48" font-family="Arial" fill="#0B0B0C">Barbers & Grooming</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>Beauty Categories</h2>
+      <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="card">Hair Stylists</div><div class="card">Makeup Artists</div>
+        <div class="card">Nail Technicians</div><div class="card">Estheticians</div>
+        <div class="card">Lash Artists</div><div class="card">Barbers</div>
+        <div class="card">Salon Owners</div><div class="card">Beauty Influencers</div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><h2>Featured Sponsors</h2><div id="ad-grid-beauty" class="ad-grid mt-6"></div></div>
+  </section>
+</div>
+
+<!-- AREAS -->
+<div class="view" id="view-areas">
+  <section class="section">
+    <div class="container" style="display:grid;gap:16px;grid-template-columns:2fr 1fr">
+      <div>
+        <h2>Areas We Service</h2>
+        <div class="card">
+          <input id="areas-search" type="search" placeholder="Search city or ZIP… (e.g., 36695, Daphne)" style="width:100%;padding:10px 12px;border:1px solid var(--sg-gray-300);border-radius:10px"/>
+          <div id="areas-cities" class="chips" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div>
+        <h2>ZIP Codes</h2>
+        <div class="card">
+          <div id="areas-zips" class="chips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><h2>Featured Sponsors</h2><div id="ad-grid-areas" class="ad-grid mt-6"></div></div>
+  </section>
+</div>
+
+<!-- PRICING -->
+<div class="view" id="view-pricing">
+  <section class="section">
+    <div class="container">
+      <h2>Advertise on Scout Goat</h2>
+      <p class="muted">Showcase your business to local helpers, homeowners, and service seekers.</p>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card">
+          <h3>Starter Ad</h3>
+          <p class="muted">$9.99 / month</p>
+          <ul>
+            <li>1 sponsored card slot</li>
+            <li>Rotates on all pages</li>
+            <li>Basic reporting</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:scoutgoat4733@gmail.com?subject=Ad Placement Inquiry — Starter&body=I want the Starter plan ($9.99/mo).">Apply — $9.99/mo</a>
+        </div>
+        <div class="card">
+          <h3>Premium Ad</h3>
+          <p class="muted">$19.99 / month</p>
+          <ul>
+            <li>Card + Top banner</li>
+            <li>Priority rotation</li>
+            <li>Monthly summary</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:scoutgoat4733@gmail.com?subject=Ad Placement Inquiry — Premium&body=I want the Premium plan ($19.99/mo).">Apply — $19.99/mo</a>
+        </div>
+        <div class="card">
+          <h3>Exclusive Ad</h3>
+          <p class="muted">$39.99 / month</p>
+          <ul>
+            <li>Homepage banner</li>
+            <li>Beauty page highlight</li>
+            <li>Top visibility</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:scoutgoat4733@gmail.com?subject=Ad Placement Inquiry — Exclusive&body=I want the Exclusive plan ($39.99/mo).">Apply — $39.99/mo</a>
+        </div>
+      </div>
+
+      <h2 class="mt-6">Advertiser Intake</h2>
+      <form class="card mt-6" onsubmit="return SG.mailtoSubmit(event, 'Advertiser Intake')">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <label><span>Business Name</span><input name="business" required></label>
+          <label><span>Contact Email</span><input name="email" type="email" required></label>
+          <label><span>Contact Phone</span><input name="phone"></label>
+          <label><span>Website / Social</span><input name="url" placeholder="https://"></label>
+          <label><span>Plan</span>
+            <select name="plan">
+              <option>Starter — $9.99/mo</option>
+              <option>Premium — $19.99/mo</option>
+              <option>Exclusive — $39.99/mo</option>
+            </select>
+          </label>
+          <label class="grid" style="grid-template-columns:1fr"><span>Ad Notes</span><textarea name="notes" rows="6" placeholder="Tell us about your services, target customers, and preferred image links."></textarea></label>
+        </div>
+        <div class="mt-6"><button class="btn btn-primary">Submit Advertiser Info</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><h2>Featured Sponsors</h2><div id="ad-grid-pricing" class="ad-grid mt-6"></div></div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="view-contact">
+  <section class="section">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p class="muted">Questions, partnerships, media? Reach out.</p>
+      <form class="card mt-6" onsubmit="return SG.mailtoSubmit(event, 'Contact')">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <label><span>Your Name</span><input name="name" required></label>
+          <label><span>Email</span><input name="email" type="email" required></label>
+          <label><span>Phone</span><input name="phone" placeholder="251-289-0478"></label>
+          <label class="grid" style="grid-template-columns:1fr"><span>Message</span><textarea name="message" rows="6" required></textarea></label>
+        </div>
+        <div class="mt-6"><button class="btn btn-primary">Send Message</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><h2>Featured Sponsors</h2><div id="ad-grid-contact" class="ad-grid mt-6"></div></div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div>© <span id="year"></span> Scout Goat. All rights reserved.</div>
+    <div style="display:flex;gap:12px">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#hire" data-view="hire">Hire</a>
+      <a href="#work" data-view="work">Work</a>
+      <a href="tel:2512890478" style="font-weight:700">251-289-0478</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* --- In-page Router --- */
+(function(){
+  const views = ["home","hire","work","beauty","areas","pricing","contact"];
+  function show(view){
+    views.forEach(v=>{
+      document.getElementById("view-"+v).classList.toggle("active", v===view);
+      const link=document.querySelector('nav a[data-view="'+v+'"]');
+      if(link){ link.classList.toggle("active", v===view); }
+    });
+    if(!views.includes(view)) location.hash="#home";
+  }
+  window.addEventListener("hashchange",()=>show((location.hash||"#home").slice(1)));
+  document.addEventListener("click",e=>{
+    const v = e.target.getAttribute && e.target.getAttribute("data-view");
+    if(v){ location.hash = "#"+v; e.preventDefault(); }
+  });
+
+  /* Utilities */
+  function toast(msg){
+    var el=document.createElement('div'); el.textContent=msg;
+    el.style.position='fixed'; el.style.left='50%'; el.style.bottom='24px'; el.style.transform='translateX(-50%)';
+    el.style.background='var(--sg-pink-soft)'; el.style.padding='10px 16px'; el.style.borderRadius='999px'; el.style.boxShadow='0 10px 30px rgba(0,0,0,.08)'; el.style.zIndex='2000';
+    document.body.appendChild(el); setTimeout(()=>el.remove(),3000);
+  }
+  async function sendCapture(payload){
+    try{
+      await fetch('/api/capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    }catch(e){ /* ok if not configured */ }
+  }
+  window.SG = window.SG || {};
+  SG.mailtoSubmit = function(e, source){
+    e.preventDefault();
+    const form=e.target, data=new FormData(form);
+    const lines=['Source: '+source];
+    const gateEmail=localStorage.getItem('sg_email')||''; if(gateEmail) lines.push('Captured Email: '+gateEmail);
+    data.forEach((v,k)=>{ if(v) lines.push(k+': '+v); });
+    sendCapture({ source, form:Object.fromEntries(data.entries()), gateEmail, path: location.hash || '#home' });
+    const body=encodeURIComponent(lines.join('\\n'));
+    const subject=encodeURIComponent('Scout Goat — '+source+' submission');
+    location.href='mailto:scoutgoat4733@gmail.com?subject='+subject+'&body='+body;
+    toast('Opening your email app to send...'); form.reset(); return false;
+  };
+
+  /* Email gate */
+  function showGateIfNeeded(){
+    if(localStorage.getItem('sg_email')) return;
+    const overlay=document.getElementById('gate-overlay');
+    if(!overlay) return;
+    document.body.classList.add('gated'); overlay.style.display='flex';
+  }
+  function bindGate(){
+    const form=document.getElementById('gate-form'); if(!form) return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      const input=document.getElementById('gate-email');
+      const email=(input.value||'').trim();
+      const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!ok){ input.focus(); input.setAttribute('aria-invalid','true'); return; }
+      localStorage.setItem('sg_email', email);
+      sendCapture({ source:'Gate Email', email, path: location.hash || '#home' });
+      document.getElementById('gate-overlay').style.display='none';
+      document.body.classList.remove('gated');
+      toast('Thanks! You can browse now.');
+    });
+  }
+
+  /* Sponsor Ads (with your services) */
+  window.SG_ADS = {
+    banner: [
+      { title:"Featured: Pink Pine Wedding Co.", url:"https://example.com/weddings", text:"Book your wedding team ►" }
+    ],
+    cards: [
+      { title:"Scout Goat Cleaning", text:"Home & office cleaning • Greater Mobile & ATL", url:"#", img:"https://picsum.photos/seed/sgclean/128/128" },
+      { title:"Scout Goat Junk Removal", text:"Same-day pickups • Curbside & haul-away", url:"#", img:"https://picsum.photos/seed/sgjunk/128/128" },
+      { title:"Scout Goat Valet Trash", text:"Apartments & condos • Nightly door pickup", url:"#", img:"https://picsum.photos/seed/sgvalet/128/128" },
+      { title:"Scout Goat Pressure Washing", text:"Driveways, siding, decks • Residential & commercial", url:"#", img:"https://picsum.photos/seed/sgwash/128/128" }
+    ]
+  };
+  function renderAds(){
+    const bannerHost=document.getElementById('ad-banner');
+    if(bannerHost && SG_ADS.banner && SG_ADS.banner.length){
+      const b=SG_ADS.banner[0];
+      bannerHost.innerHTML='<div class="ad-banner"><a href="'+b.url+'" target="_blank" rel="noopener"><span class="ad-badge">Sponsored</span>&nbsp;'+b.title+' — '+b.text+'</a></div>';
+    }
+    function fillGrid(id){
+      const grid=document.getElementById(id);
+      if(!grid) return;
+      grid.innerHTML=(SG_ADS.cards||[]).map(c=>
+        '<a class="ad-card" href="'+c.url+'" target="_blank" rel="noopener">'+
+        '<img src="'+c.img+'" alt="'+c.title+'"/>'+
+        '<div class="meta"><span class="ad-badge">Sponsored</span><strong>'+c.title+
+        '</strong><span>'+c.text+'</span></div></a>'
+      ).join('');
+    }
+    ['ad-grid','ad-grid-hire','ad-grid-work','ad-grid-beauty','ad-grid-areas','ad-grid-pricing','ad-grid-contact'].forEach(fillGrid);
+  }
+
+  /* Areas content (AL, MS Gulf Coast + GA additions) */
+  const citiesCSV = "Atmore, Axis, Bagdad, Bay Minette, Bayou La Batre, Beaumont, Biloxi, Bon Secour, Bucks, Calvert, Cantonment, Century, Chatom, Chunchula, Citronelle, Coden, Creola, Daphne, Dauphin Island, Deer Park, Diberville, Eight Mile, Elberta, Escatawpa, Fairhope, Flomaton, Foley, Frisco City, Fruitdale, Gainestown, Gautier, Gonzalez, Grand Bay, Gulf Breeze, Gulf Shores, Hurley, Huxford, Irvington, Jackson, Jay, Leakesville, Leroy, Lillian, Little River, Loxley, Lucedale, Magnolia Springs, Malcolm, Mc David, Mc Intosh, Mc Lain, Megargel, Milton, Mobile, Molino, Montrose, Moss Point, Mount Vernon, Neely, Ocean Springs, Orange Beach, Pascagoula, Pensacola, Perdido, Point Clear, Range, Robertsdale, Saint Elmo, Saint Stephens, Saraland, Satsuma, Seminole, Semmes, Silverhill, Spanish Fort, Stapleton, State Line, Stockton, Summerdale, Sunflower, Theodore, Tibbie, Uriah, Vancleave, Vinegar Bend, Wagarville, Wilmer, Atlanta, Macon, Warner Robins, Lawrenceville, Byron, McDonough";
+  const zipsCSV   = "36505, 36507, 36509, 36511, 36512, 36513, 36521, 36522, 36523, 36525, 36526, 36527, 36528, 36532, 36533, 36535, 36536, 36541, 36542, 36544, 36551, 36555, 36559, 36560, 36562, 36564, 36567, 36568, 36571, 36572, 36575, 36576, 36577, 36578, 36579, 36580, 36582, 36587, 36590, 36601, 36602, 36603, 36604, 36605, 36606, 36607, 36608, 36609, 36610, 36611, 36612, 36613, 36615, 36616, 36617, 36618, 36619, 36628, 36633, 36640, 36641, 36644, 36652, 36660, 36663, 36670, 36671, 36675, 36685, 36688, 36689, 36691, 36693, 36695, 39552, 39555, 39562, 39563, 39581, 31093, 31088, 30047, 30098";
+  function chipify(s){ return s.split(',').map(x=>'<span class="chip">'+x.trim()+'</span>').join(''); }
+  function loadAreas(){
+    const citiesHost=document.getElementById('areas-cities');
+    const zipsHost=document.getElementById('areas-zips');
+    if(citiesHost) citiesHost.innerHTML = chipify(citiesCSV);
+    if(zipsHost)   zipsHost.innerHTML   = chipify(zipsCSV);
+    const q=document.getElementById('areas-search');
+    if(!q) return;
+    q.addEventListener('input',function(){
+      const term=(q.value||'').toLowerCase();
+      ['areas-cities','areas-zips'].forEach(id=>{
+        const host=document.getElementById(id); if(!host) return;
+        Array.prototype.forEach.call(host.children, el=>{
+          const show = el.textContent.toLowerCase().indexOf(term)!==-1;
+          el.style.display = show ? 'inline-block' : 'none';
+        });
+      });
+    });
+  }
+
+  /* Boot */
+  document.addEventListener('DOMContentLoaded',function(){
+    const y=document.getElementById('year'); if(y) y.textContent=(new Date()).getFullYear();
+    bindGate(); showGateIfNeeded(); renderAds(); loadAreas();
+    show((location.hash||'#home').slice(1));
+  });
+})();
+</script>
+</body>
+</html>
